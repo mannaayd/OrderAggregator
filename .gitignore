@@ -1,0 +1,33 @@
+# Build output
+bin/
+obj/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+
+# Rider / ReSharper
+.idea/
+*.sln.DotSettings.user
+_ReSharper*/
+
+# Visual Studio
+.vs/
+*.user
+*.rsuser
+*.suo
+
+# .NET
+TestResults/
+*.nupkg
+*.snupkg
+coverage/
+coverage.cobertura.xml
+
+# Logs and local environment
+*.log
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
