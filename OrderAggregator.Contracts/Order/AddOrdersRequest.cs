@@ -1,4 +1,4 @@
 ﻿namespace OrderAggregator.Contracts.Order;
 
-public sealed record SubmitOrdersRequest(
+public sealed record AddOrdersRequest(
     IReadOnlyCollection<OrderItemRequest> Orders);

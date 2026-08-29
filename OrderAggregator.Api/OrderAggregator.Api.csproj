@@ -8,6 +8,13 @@
 
     <ItemGroup>
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.11"/>
+        <PackageReference Include="Riok.Mapperly" Version="4.3.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\OrderAggregator.Application\OrderAggregator.Application.csproj" />
+      <ProjectReference Include="..\OrderAggregator.Contracts\OrderAggregator.Contracts.csproj" />
+      <ProjectReference Include="..\OrderAggregator.Infrastructure\OrderAggregator.Infrastructure.csproj" />
     </ItemGroup>
 
 </Project>

@@ -1,3 +1,4 @@
+using OrderAggregator.Api;
 using OrderAggregator.Application;
 using OrderAggregator.Infrastructure;
 
@@ -6,8 +7,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 
 builder.Services
+    .AddApi(builder.Configuration)
     .AddApplication()
-    .AddInfrastructure(builder.Configuration);
+    .AddInfrastructureServices();
 
 var app = builder.Build();
 

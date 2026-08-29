@@ -1,12 +1,18 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Mediator;
+using Microsoft.AspNetCore.Mvc;
+using OrderAggregator.Api.Mappers;
+using OrderAggregator.Contracts.Order;
 
 namespace OrderAggregator.Api.Controllers;
 
-public class OrderController : Controller
+[Route("tournament/[controller]")]
+[ApiController]
+public class MatchController(ISender mediator) : ControllerBase
 {
-    // GET
-    public IActionResult Index()
+    [HttpPost("orders")]
+    public async Task<IActionResult> AddOrders([FromBody] AddOrdersRequest request)
     {
-        return View();
+        var response = await mediator.Send(OrderMapper.ToCommand(request));
+        return Ok(response);
     }
 }
