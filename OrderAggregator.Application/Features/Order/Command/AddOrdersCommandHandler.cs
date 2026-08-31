@@ -21,7 +21,7 @@ public class AddOrdersCommandHandler(
 
         var addedCount = items.Length;
 
-        logger.LogInformation("Successfully added {AddedCount} orders to the queue", addedCount);
+        logger.LogDebug("Successfully added {AddedCount} orders to the queue", addedCount);
 
         return new AddOrdersCommandResult(addedCount);
     }

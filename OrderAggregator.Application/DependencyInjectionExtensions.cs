@@ -13,7 +13,7 @@ public static class DependencyInjectionExtensions
 
         services.AddMediator(options =>
         {
-            options.ServiceLifetime = ServiceLifetime.Singleton;
+            options.ServiceLifetime = ServiceLifetime.Scoped;
             options.GenerateTypesAsInternal = true;
             options.NotificationPublisherType = typeof(ForeachAwaitPublisher);
             options.PipelineBehaviors =

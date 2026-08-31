@@ -7,4 +7,4 @@ public sealed record AddOrdersCommand(
 
 public sealed record AddOrderItemCommand(
     string ProductId,
-    int Quantity);
+    long Quantity);

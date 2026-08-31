@@ -1,10 +1,12 @@
-﻿using OrderAggregator.Domain.Entities;
+using OrderAggregator.Domain.Entities;
 
 namespace OrderAggregator.Application.Services;
 
 public interface IOrderQueue
 {
-    public ValueTask EnqueueAsync(OrderBatch batch, CancellationToken cancellationToken);
+    ValueTask EnqueueAsync(OrderBatch batch, CancellationToken cancellationToken);
+
+    IAsyncEnumerable<OrderBatch> DequeueAllAsync(CancellationToken cancellationToken);
 }
 
 public sealed record OrderBatch(

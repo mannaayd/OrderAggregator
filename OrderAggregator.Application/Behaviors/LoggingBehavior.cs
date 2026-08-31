@@ -1,3 +1,4 @@
+using FluentValidation;
 using Mediator;
 using Microsoft.Extensions.Logging;
 
@@ -14,18 +15,29 @@ public sealed class LoggingBehavior<TMessage, TResponse>(
     {
         var messageName = typeof(TMessage).Name;
 
-        logger.LogInformation($"Handling {messageName}");
+        logger.LogDebug("Handling {MessageName}", messageName);
 
         try
         {
             var response = await next(message, cancellationToken);
-            logger.LogInformation($"Handled {messageName}");
+
+            logger.LogDebug("Handled {MessageName}", messageName);
 
             return response;
         }
+        catch (ValidationException exception)
+        {
+            logger.LogWarning(exception, "Validation failed while handling {MessageName}", messageName);
+            throw;
+        }
+        catch (OperationCanceledException exception) when (cancellationToken.IsCancellationRequested)
+        {
+            logger.LogDebug(exception, "Handling {MessageName} was cancelled", messageName);
+            throw;
+        }
         catch (Exception exception)
         {
-            logger.LogError(exception, $"Error handling {messageName}");
+            logger.LogError(exception, "Error handling {MessageName}", messageName);
             throw;
         }
     }

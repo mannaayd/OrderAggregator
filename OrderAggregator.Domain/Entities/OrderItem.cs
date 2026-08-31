@@ -2,4 +2,4 @@
 
 public sealed record OrderItem(
     string ProductId,
-    int Quantity);
+    long Quantity);
